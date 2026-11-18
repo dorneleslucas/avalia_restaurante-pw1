@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adicionar restaurante — Avaliaê</title>
+<link rel="stylesheet" href="styles/geral.css">
+<link rel="stylesheet" href="styles/cadastro-restaurante.css">
+</head>
+<body>
+<header class="cabecalho">
+<div class="container barra">
+<a class="logo" href="home.html">Avalia<span>ê</span>
+</a>
+<nav class="menu" aria-label="Menu principal">
+<a href="home.html">Início</a>
+<a href="destaques.html">Restaurantes</a>
+<a class="ativo" href="cadastro-restaurante.html">Adicionar restaurante</a>
+<a href="feedback.html">Avaliar</a>
+<a href="login.html">Entrar</a>
+</nav>
+</div>
+</header>
+<main class="conteudo">
+<div class="container">
+<div class="titulo-secao">
+<p class="eyebrow">Mais lugares, mais descobertas</p>
+<h1>Apresente seu restaurante</h1>
+<p>Conte o que torna seu espaço especial. Inclua informações, imagens e cardápio para que as pessoas saibam o que esperar.</p>
+</div>
+<div class="cadastro-layout">
+<form class="formulario" aria-label="Cadastro de restaurante" enctype="multipart/form-data">
+<h2>Informações do lugar</h2>
+<div class="grade-cadastro">
+<label>Nome do restaurante<input type="text" name="nome" placeholder="Ex.: Cantina da Praça">
+</label>
+<label>Tipo de cozinha<select name="tipo">
+<option value="">Escolha um tipo</option>
+<option value="brasileira">Brasileira</option>
+<option value="pizzaria">Pizzaria</option>
+<option value="hamburgueria">Hamburgueria</option>
+<option value="a-la-carte">À la carte</option>
+<option value="vegetariana">Vegetariana</option>
+<option value="outra">Outra</option>
+</select>
+</label>
+<label>Preço médio por pessoa (R$)<input type="number" name="valor" min="0" step="0.01" placeholder="Ex.: 45,00">
+</label>
+<label>Telefone ou WhatsApp<input type="tel" name="telefone" autocomplete="tel" placeholder="(00) 00000-0000">
+</label>
+<label class="campo-largo">Descrição<textarea name="descricao" placeholder="Conte sobre o ambiente, especialidades e diferenciais">
+</textarea>
+</label>
+<label>Endereço<input type="text" name="endereco" placeholder="Rua, número e bairro">
+</label>
+<label>Horário de funcionamento<input type="text" name="horario" placeholder="Ex.: Ter–Dom, 11h às 22h">
+</label>
+<label>Link de localização<input type="url" name="localizacao" placeholder="https://maps.google.com/...">
+</label>
+<label>Instagram ou site<input type="url" name="site" placeholder="https://...">
+</label>
+</div>
+<section class="bloco-upload">
+<h3>Imagem principal</h3>
+<p class="ajuda">Escolha uma foto de capa do espaço ou de um prato especial.</p>
+<label>Foto de capa<input type="file" name="imagemCapa" accept="image/*">
+</label>
+</section>
+<section class="bloco-upload">
+<h3>Galeria de fotos</h3>
+<p class="ajuda">Adicione fotos do salão, fachada e pratos. Você pode selecionar várias imagens.</p>
+<label>Fotos do restaurante<input type="file" name="imagens" accept="image/*" multiple>
+</label>
+</section>
+<section class="bloco-upload">
+<h3>Cardápio e pratos em destaque</h3>
+<p class="ajuda">Anexe o cardápio em imagem ou PDF e informe alguns pratos que gostaria de destacar.</p>
+<label>Cardápio (imagem ou PDF)<input type="file" name="cardapio" accept="image/*,.pdf">
+</label>
+<label>Pratos principais<textarea name="pratos" placeholder="Ex.: Moqueca da casa — R$ 58; Pudim artesanal — R$ 16">
+</textarea>
+</label>
+<label>Fotos dos pratos<input type="file" name="fotosPratos" accept="image/*" multiple>
+</label>
+</section>
+<p class="aviso-preparo">O formulário visual está pronto. O envio e armazenamento das informações e imagens dependem da integração futura com JavaScript e banco de dados.</p>
+<button type="button" disabled>Enviar cadastro</button>
+</form>
+<aside class="painel nota-lateral">
+<p class="eyebrow">Prepare sua página</p>
+<h2>O que incluir</h2>
+<ol class="lista-passos">
+<li>Informações corretas e atuais</li>
+<li>Fotos claras do espaço e dos pratos</li>
+<li>Preços e horários atualizados</li>
+<li>Pratos que representam a casa</li>
+</ol>
+<a class="botao botao-secundario" href="destaques.html">Ver restaurantes</a>
+</aside>
+</div>
+</div>
+</main>
+<footer class="rodape">
+<div class="container rodape-grade">
+<a href="home.html">Avaliaê</a>
+<p>Seu restaurante merece ser descoberto.</p>
+</div>
+</footer>
+</body>
+</html>

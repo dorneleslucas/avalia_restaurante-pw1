@@ -1,34 +1,21 @@
-# Avalia Restaurante
+# Avaliaê
 
-Projeto educacional de Programacao Web feito com HTML e CSS para apresentar restaurantes, destacar opcoes e preparar telas para avaliacoes.
+Interface responsiva para descobrir, avaliar e cadastrar restaurantes. As páginas usam HTML semântico e estilos separados por área.
 
-## Objetivo
+## Páginas
 
-O site simula uma plataforma simples onde usuarios podem conhecer restaurantes antes de escolher onde comer. A estrutura visual ja deixa espaco para uma futura implementacao com JavaScript, DOM e localStorage.
+- `home.html`: apresentação do serviço e chamadas para explorar ou cadastrar restaurantes.
+- `destaques.html`: catálogo, filtros existentes de preço, tipo e funcionamento, detalhes, avaliações e acesso à galeria.
+- `feedback.html`: formulário de avaliação e lista de comentários.
+- `cadastro-restaurante.html`: formulário visual para dados do restaurante, imagens, cardápio e pratos.
+- `fotos.html`: galeria de imagens.
+- `login.html` e `cadastro.html`: acesso e criação de conta.
+- `database/EXEMPLO-CONFIGURACAO.md`: exemplo comentado para a futura integração com banco e API.
 
-## Paginas
+## Estilos
 
-- `index.html`: pagina inicial alternativa na raiz do projeto.
-- `home/index.html`: pagina principal com apresentacao do projeto.
-- `destaques/index.html`: catalogo de restaurantes com filtros visuais por valor, tipo e status de funcionamento.
-- `feedback/index.html`: formulario visual para avaliar restaurante, atendimento, custo, qualidade da comida e comentario geral.
-- `login/index.html`: tela visual de login.
-- `cadastro/index.html`: tela visual de cadastro.
+`styles/geral.css` contém a base visual compartilhada. Cada página carrega também seu arquivo específico, como `home.css`, `destaques.css`, `feedback.css`, `acesso.css`, `fotos.css` ou `cadastro-restaurante.css`.
 
-## Arquivos principais
+## Integração
 
-- `style.css`: estilos globais do projeto.
-- `scripts/destaques.js`: arquivo reservado para a logica dos filtros da pagina de destaques.
-- `scripts/feedback.js`: arquivo reservado para capturar os dados da avaliacao pelo DOM.
-- `scripts/localStorage.js`: arquivo reservado para salvar e recuperar dados no localStorage.
-
-## Observacao sobre a logica
-
-Nesta etapa foram criados apenas HTML e CSS. Os arquivos JavaScript foram deixados prontos para receber a implementacao futura, sem regras de DOM ou localStorage aplicadas ainda.
-
-## Possiveis proximos passos
-
-- Filtrar os cards de restaurantes usando os campos da pagina `destaques`.
-- Salvar avaliacoes no localStorage pela pagina `feedback`.
-- Exibir avaliacoes salvas em uma lista.
-- Integrar login e cadastro com dados armazenados localmente.
+Os scripts existentes foram mantidos sem alterações. O catálogo ainda precisa de lógica para busca textual, ordenação e inclusão dinâmica de restaurantes; o formulário de cadastro e o envio de imagens também aguardam integração com a API. O exemplo da pasta `database` descreve um caminho possível para essa etapa.

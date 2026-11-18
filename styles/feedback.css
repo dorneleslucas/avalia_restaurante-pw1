@@ -1,0 +1,64 @@
+.layout-avaliacao {
+    display:grid;
+    grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);
+    align-items:start;
+    gap:24px
+}
+.formulario-avaliacao {
+    max-width:none
+}
+.grade-notas {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px
+}
+.resumo-avaliacao {
+    padding:24px;
+    max-height:720px;
+    overflow:auto
+}
+.resumo-avaliacao h2 {
+    font-size:1.4rem
+}
+#lista-comentarios {
+    display:grid;
+    gap:12px;
+    margin-top:18px
+}
+#lista-comentarios>p {
+    padding:22px;
+    border-radius:14px;
+    background:#f6f8f4;
+    text-align:center
+}
+.acoes-formulario {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px
+}
+.acoes-formulario button[type=reset] {
+    background:#eef3ee;
+    color:var(--green)
+}
+@media(max-width:850px) {
+    .layout-avaliacao {
+    grid-template-columns:1fr
+}
+
+}
+@media(max-width:580px) {
+    .grade-notas {
+    grid-template-columns:1fr
+}
+
+.formulario-avaliacao {
+    border-top: 4px solid var(--green);
+}
+.resumo-avaliacao {
+    background: linear-gradient(155deg, #fff, #f5f8f1);
+}
+
+}
+
+.formulario-avaliacao { border-top: 4px solid var(--green); }
+.resumo-avaliacao { background: linear-gradient(155deg, #fff, #f5f8f1); }

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criar conta — Avaliaê</title>
+<link rel="stylesheet" href="styles/geral.css">
+<link rel="stylesheet" href="styles/acesso.css">
+<script src="scripts/cadastro.js" defer></script>
+</head>
+<body>
+<header class="cabecalho">
+<div class="container barra">
+<a class="logo" href="home.html">Avalia<span>ê</span>
+</a>
+<nav class="menu" aria-label="Menu principal">
+<a href="home.html">Início</a>
+<a href="destaques.html">Restaurantes</a>
+<a href="cadastro-restaurante.html">Adicionar restaurante</a>
+<a href="feedback.html">Avaliar</a>
+<a href="login.html">Entrar</a>
+<a class="ativo" href="cadastro.html" aria-current="page">Criar conta</a>
+</nav>
+</div>
+</header>
+<main class="conteudo acesso-wrap">
+<div class="container">
+<div class="acesso-grid">
+<aside class="acesso-chamada">
+<p class="eyebrow eyebrow-claro">Comunidade à mesa</p>
+<h2>Boas escolhas ficam ainda melhores quando são compartilhadas.</h2>
+<p>Crie sua conta para participar das avaliações e ajudar outras pessoas a descobrir lugares incríveis.</p>
+</aside>
+<section class="acesso-form">
+<h1>Crie sua conta</h1>
+<p>É rápido e gratuito.</p>
+<form class="formulario" id="formulario-cadastro" onsubmit="return false;">
+<label>Nome<input type="text" name="nome" autocomplete="name" placeholder="Como podemos chamar você?">
+</label>
+<label>E-mail<input type="email" name="email" autocomplete="email" placeholder="voce@exemplo.com">
+</label>
+<label>Senha<input type="password" name="senha" autocomplete="new-password" placeholder="Crie uma senha">
+</label>
+<label>Como vai usar o Avaliaê?<select name="perfil">
+<option value="">Selecione seu perfil</option>
+<option value="cliente">Quero descobrir e avaliar lugares</option>
+<option value="restaurante">Represento um restaurante</option>
+</select>
+</label>
+<button type="submit">Criar conta</button>
+</form>
+<p class="texto-apos-formulario">Já tem conta? <a class="texto-link" href="login.html">Entrar</a>
+</p>
+</section>
+</div>
+</div>
+</main>
+<footer class="rodape">
+<div class="container rodape-grade">
+<a href="home.html">Avaliaê</a>
+<p>Boas-vindas à comunidade.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,241 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Restaurantes — Avaliaê</title>
+    <link rel="stylesheet" href="styles/geral.css">
+    <link rel="stylesheet" href="styles/destaques.css">
+    <script src="scripts/destaques.js" defer>
+    </script>
+</head>
+
+<body>
+    <header class="cabecalho">
+        <div class="container barra">
+            <a class="logo" href="home.html">Avalia<span>ê</span>
+            </a>
+            <nav class="menu" aria-label="Menu principal">
+                <a href="home.html">Início</a>
+                <a class="ativo" href="destaques.html">Restaurantes</a>
+                <a href="cadastro-restaurante.html">Adicionar restaurante</a>
+                <a href="feedback.html">Avaliar</a>
+                <a href="login.html">Entrar</a>
+            </nav>
+        </div>
+    </header>
+    <main class="conteudo">
+        <div class="container">
+            <div class="catalogo-topo">
+                <div class="titulo-secao">
+                    <p class="eyebrow">Descubra seu próximo favorito</p>
+                    <h1>Restaurantes para conhecer</h1>
+                    <p>Explore lugares, veja os pratos e escolha com a ajuda das avaliações da comunidade.</p>
+                </div>
+                <a class="botao" href="cadastro-restaurante.html">＋ Adicionar restaurante</a>
+            </div>
+            <section class="painel-filtros" aria-labelledby="titulo-filtros">
+                <h2 id="titulo-filtros">Encontre do seu jeito</h2>
+                <div class="filtros-form">
+                    <label class="barra-pesquisa">Pesquisar restaurante<input type="search"
+                            placeholder="Nome, prato ou bairro" aria-label="Pesquisar restaurantes">
+                        <span class="sr-only">A pesquisa ainda não está conectada</span>
+                    </label>
+                    <label>Faixa de preço<select name="valor" id="filtro-valor">
+                            <option value="">Todos os valores</option>
+                            <option value="ate-30">Até R$ 30</option>
+                            <option value="31-50">R$ 31 a R$ 50</option>
+                            <option value="51-80">R$ 51 a R$ 80</option>
+                            <option value="acima-80">Acima de R$ 80</option>
+                        </select>
+                    </label>
+                    <label>Tipo de cozinha<select name="tipo" id="filtro-tipo">
+                            <option value="">Todos os tipos</option>
+                            <option value="pizzaria">Pizzaria</option>
+                            <option value="hamburgueria">Hamburgueria</option>
+                            <option value="a-la-carte">À la carte</option>
+                            <option value="brasileira">Comida brasileira</option>
+                            <option value="vegetariana">Vegetariana</option>
+                        </select>
+                    </label>
+                    <fieldset>
+                        <legend>Funcionamento</legend>
+                        <label class="opcao-linha">
+                            <input type="radio" name="status" value="" checked> Todos</label>
+                        <label class="opcao-linha">
+                            <input type="radio" name="status" value="aberto"> Aberto</label>
+                        <label class="opcao-linha">
+                            <input type="radio" name="status" value="fechado"> Fechado</label>
+                    </fieldset>
+                    <label>Ordenar por<select aria-label="Ordenação dos restaurantes">
+                            <option>Melhor avaliados</option>
+                            <option>Mais bem avaliados primeiro</option>
+                            <option>Menor preço</option>
+                            <option>Maior preço</option>
+                        </select>
+                    </label>
+                    <button type="button" id="botao-filtrar">Aplicar filtros</button>
+                </div>
+            </section>
+            <div class="catalogo" aria-label="Restaurantes em destaque">
+                <article class="restaurante" data-valor="72" data-tipo="a-la-carte" data-status="fechado"
+                    data-id="bistro-central" data-restaurante="bistro-central">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                        alt="Prato sofisticado servido no Bistrô Central">
+                    <div class="restaurante-info">
+                        <div class="titulo-card">
+                            <h2>Bistrô Central</h2>
+                            <span class="status fechado">Fechado</span>
+                        </div>
+                        <div class="nota">
+                            <strong>★ 4,9</strong>
+                            <span>Excelente · 128 avaliações</span>
+                        </div>
+                        <p>Menu autoral com carnes, massas, risotos e sobremesas da casa.</p>
+                        <div class="tags">
+                            <span class="tag">R$ 72 por pessoa</span>
+                            <span class="tag">À la carte</span>
+                            <span class="tag">19h às 23h</span>
+                        </div>
+                        <div class="acoes-card">
+                            <button type="button" class="btn-comentarios"
+                                data-restaurante="bistro-central">Avaliações</button>
+                            <button type="button" class="btn-detalhes" data-restaurante="bistro-central">Pratos e
+                                detalhes</button>
+                            <a href="fotos.html" class="btn-fotos">Ver fotos</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="restaurante" data-valor="35" data-tipo="brasileira" data-status="aberto"
+                    data-id="sabor-da-casa" data-restaurante="sabor-da-casa">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                        alt="Ambiente acolhedor do restaurante Sabor da Casa">
+                    <div class="restaurante-info">
+                        <div class="titulo-card">
+                            <h2>Sabor da Casa</h2>
+                            <span class="status aberto">Aberto</span>
+                        </div>
+                        <div class="nota">
+                            <strong>★ 4,8</strong>
+                            <span>Excelente · 96 avaliações</span>
+                        </div>
+                        <p>Comida brasileira caseira, pratos bem servidos e sobremesas tradicionais.</p>
+                        <div class="tags">
+                            <span class="tag">R$ 35 por pessoa</span>
+                            <span class="tag">Brasileira</span>
+                            <span class="tag">11h às 15h</span>
+                        </div>
+                        <div class="acoes-card">
+                            <button type="button" class="btn-comentarios"
+                                data-restaurante="sabor-da-casa">Avaliações</button>
+                            <button type="button" class="btn-detalhes" data-restaurante="sabor-da-casa">Pratos e
+                                detalhes</button>
+                            <a href="fotos.html" class="btn-fotos">Ver fotos</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="restaurante" data-valor="42" data-tipo="vegetariana" data-status="aberto"
+                    data-id="verde-grill" data-restaurante="verde-grill">
+                    <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                        alt="Opções frescas e coloridas do Verde &amp; Grill">
+                    <div class="restaurante-info">
+                        <div class="titulo-card">
+                            <h2>Verde &amp; Grill</h2>
+                            <span class="status aberto">Aberto</span>
+                        </div>
+                        <div class="nota">
+                            <strong>★ 4,7</strong>
+                            <span>Muito bom · 74 avaliações</span>
+                        </div>
+                        <p>Saladas, grelhados, opções vegetarianas e sucos naturais.</p>
+                        <div class="tags">
+                            <span class="tag">R$ 42 por pessoa</span>
+                            <span class="tag">Vegetariana</span>
+                            <span class="tag">10h às 22h</span>
+                        </div>
+                        <div class="acoes-card">
+                            <button type="button" class="btn-comentarios"
+                                data-restaurante="verde-grill">Avaliações</button>
+                            <button type="button" class="btn-detalhes" data-restaurante="verde-grill">Pratos e
+                                detalhes</button>
+                            <a href="fotos.html" class="btn-fotos">Ver fotos</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="restaurante" data-valor="48" data-tipo="pizzaria" data-status="fechado"
+                    data-id="cantina-da-nonna" data-restaurante="cantina-da-nonna">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                        alt="Interior aconchegante da Cantina da Nonna">
+                    <div class="restaurante-info">
+                        <div class="titulo-card">
+                            <h2>Cantina da Nonna</h2>
+                            <span class="status fechado">Fechado</span>
+                        </div>
+                        <div class="nota">
+                            <strong>★ 4,6</strong>
+                            <span>Muito bom · 113 avaliações</span>
+                        </div>
+                        <p>Massas artesanais, molhos frescos e pizzas feitas no forno a lenha.</p>
+                        <div class="tags">
+                            <span class="tag">R$ 48 por pessoa</span>
+                            <span class="tag">Pizzaria</span>
+                            <span class="tag">18h às 23h</span>
+                        </div>
+                        <div class="acoes-card">
+                            <button type="button" class="btn-comentarios"
+                                data-restaurante="cantina-da-nonna">Avaliações</button>
+                            <button type="button" class="btn-detalhes" data-restaurante="cantina-da-nonna">Pratos e
+                                detalhes</button>
+                            <a href="fotos.html" class="btn-fotos">Ver fotos</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="restaurante" data-valor="28" data-tipo="hamburgueria" data-status="aberto"
+                    data-id="brasa-burger" data-restaurante="brasa-burger">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                        alt="Hambúrguer artesanal do Brasa Burger">
+                    <div class="restaurante-info">
+                        <div class="titulo-card">
+                            <h2>Brasa Burger</h2>
+                            <span class="status aberto">Aberto</span>
+                        </div>
+                        <div class="nota">
+                            <strong>★ 4,5</strong>
+                            <span>Muito bom · 81 avaliações</span>
+                        </div>
+                        <p>Hambúrgueres artesanais, combos caprichados e molhos da casa.</p>
+                        <div class="tags">
+                            <span class="tag">R$ 28 por pessoa</span>
+                            <span class="tag">Hamburgueria</span>
+                            <span class="tag">17h às 00h</span>
+                        </div>
+                        <div class="acoes-card">
+                            <button type="button" class="btn-comentarios"
+                                data-restaurante="brasa-burger">Avaliações</button>
+                            <button type="button" class="btn-detalhes" data-restaurante="brasa-burger">Pratos e
+                                detalhes</button>
+                            <a href="fotos.html" class="btn-fotos">Ver fotos</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+    <div id="modal-overlay" class="modal-overlay">
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+            <button id="modal-fechar" class="modal-fechar" type="button" aria-label="Fechar">×</button>
+            <div id="modal-conteudo">
+                <h2 id="modal-titulo">Informações do restaurante</h2>
+            </div>
+        </section>
+    </div>
+    <footer class="rodape">
+        <div class="container rodape-grade">
+            <a href="home.html">Avaliaê</a>
+            <p>Restaurantes e avaliações da comunidade.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,40 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fotos - Avalia Restaurante</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fotos — Avaliaê</title>
+    <link rel="stylesheet" href="styles/geral.css">
+    <link rel="stylesheet" href="styles/fotos.css">
+    <script src="scripts/fotos.js" defer>
+    </script>
 </head>
+
 <body>
     <header class="cabecalho">
         <div class="container barra">
-            <a class="logo" href="home/index.html">Avalia Restaurante</a>
+            <a class="logo" href="home.html">Avalia<span>ê</span>
+            </a>
             <nav class="menu" aria-label="Menu principal">
-                <a href="home/index.html">Home</a>
-                <a href="destaques/index.html">Destaques</a>
-                <a href="feedback/index.html">Avaliar</a>
-                <a href="login/index.html">Login</a>
-                <a href="cadastro/index.html">Cadastro</a>
+                <a href="home.html">Início</a>
+                <a class="ativo" href="destaques.html">Restaurantes</a>
+                <a href="cadastro-restaurante.html">Adicionar restaurante</a>
+                <a href="feedback.html">Avaliar</a>
+                <a href="login.html">Entrar</a>
             </nav>
         </div>
     </header>
-
     <main class="conteudo">
         <div class="container">
-            <h1>Fotos do restaurante</h1>
-            <div id="galeria-fotos">
-                <!-- Aqui serão inseridas as fotos via JavaScript -->
-                <p>Carregando fotos...</p>
+            <div class="titulo-secao">
+                <p class="eyebrow">Um gostinho do lugar</p>
+                <h1>Fotos do restaurante</h1>
+                <p>Ambiente, pratos e detalhes para você já ir escolhendo o que pedir.</p>
             </div>
-            <a href="destaques/index.html" class="botao" style="margin-top:20px;">Voltar</a>
+            <div id="galeria-fotos" class="galeria-fotos">
+                <img class="foto-item"
+                    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                    alt="Prato servido no restaurante">
+                <img class="foto-item"
+                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                    alt="Ambiente interno de restaurante">
+                <img class="foto-item"
+                    src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                    alt="Mesa com diferentes pratos">
+                <img class="foto-item"
+                    src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                    alt="Mesa preparada para uma refeição">
+            </div>
+            <a href="destaques.html" class="botao">? Voltar aos restaurantes</a>
         </div>
     </main>
-
     <footer class="rodape">
-        <div class="container">Galeria de fotos.</div>
+        <div class="container rodape-grade">
+            <a href="home.html">Avaliaê</a>
+            <p>Fotos de referência para os restaurantes.</p>
+        </div>
     </footer>
-
-    <script src="scripts/fotos.js"></script>
 </body>
+
 </html>

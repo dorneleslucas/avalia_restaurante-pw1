@@ -1,0 +1,223 @@
+.catalogo-topo {
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:24px;
+    margin-bottom:26px
+}
+.catalogo-topo .titulo-secao {
+    margin:0
+}
+.painel-filtros {
+    padding:24px;
+    margin:24px 0 32px
+}
+.filtros-form {
+    display:grid;
+    grid-template-columns:1.2fr repeat(3,1fr) auto;
+    align-items:end;
+    gap:14px
+}
+.filtros-form fieldset {
+    min-height:74px
+}
+.catalogo {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px
+}
+.restaurante {
+    overflow:hidden;
+    transition:transform .22s,box-shadow .22s
+}
+.restaurante:hover {
+    transform:translateY(-4px);
+    box-shadow:0 20px 50px #193b2d19
+}
+.restaurante>img {
+    width:100%;
+    height:205px
+}
+.restaurante-info {
+    padding:20px
+}
+.titulo-card {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px
+}
+.titulo-card h2 {
+    font-size:1.3rem;
+    margin:0
+}
+.restaurante-info>p {
+    min-height:52px;
+    margin:12px 0
+}
+.nota {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:12px 0;
+    color:var(--green);
+    font-weight:800
+}
+.nota strong {
+    font-size:1.2rem
+}
+.acoes-card {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding-top:15px;
+    border-top:1px solid var(--line)
+}
+.acoes-card button,.acoes-card a {
+    padding:9px 12px;
+    border-radius:10px;
+    font-size:.82rem
+}
+.acoes-card .btn-detalhes {
+    background:#eef3ee;
+    color:var(--green)
+}
+.acoes-card .btn-fotos {
+    background:#fff1e4;
+    color:#8b4d25
+}
+.barra-pesquisa {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px
+}
+
+.painel-filtros {
+    background: linear-gradient(135deg, #fff, #f4f8f0);
+    border-color: #dce7d9;
+}
+.painel-filtros h2 {
+    margin-bottom: 20px;
+}
+.restaurante {
+    border-color: #e3e9e0;
+    box-shadow: 0 12px 30px rgba(32,61,45,.07);
+}
+.restaurante > img {
+    transition: transform .45s ease;
+}
+.restaurante:hover > img {
+    transform: scale(1.035);
+}
+.nota strong {
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: #fff3dc;
+    color: #9a6425;
+}
+.acoes-card button, .acoes-card a {
+    box-shadow: none;
+}
+.filtros-form .botao {
+    white-space:nowrap
+}
+.modal-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:50;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:#12251ccc
+}
+.modal-overlay.aberto {
+    display:flex
+}
+.modal-card {
+    position:relative;
+    width:min(600px,100%);
+    max-height:85vh;
+    overflow:auto;
+    padding:30px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 24px 80px #0004
+}
+.modal-fechar {
+    position:absolute;
+    right:14px;
+    top:14px;
+    padding:6px 12px;
+    background:#edf3ed;
+    color:var(--green);
+    font-size:1.35rem
+}
+.comentario-item {
+    margin:13px 0;
+    padding:17px;
+    border-left:4px solid var(--orange);
+    border-radius:12px;
+    background:#f7f9f5
+}
+.comentario-item strong {
+    display:block;
+    color:var(--green)
+}
+.comentario-item .notas {
+    display:inline-block;
+    margin:8px 0;
+    padding:5px 10px;
+    background:#edf3ed;
+    border-radius:99px;
+    color:var(--green);
+    font-size:.87rem
+}
+.comentario-item .texto {
+    margin:0;
+    color:var(--ink)
+}
+@media(max-width:1050px) {
+    .filtros-form {
+    grid-template-columns:repeat(3,1fr)
+}
+.barra-pesquisa {
+    grid-column:span 2
+}
+
+}
+@media(max-width:800px) {
+    .catalogo {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+}
+.catalogo-topo {
+    align-items:flex-start;
+    flex-direction:column
+}
+
+}
+@media(max-width:580px) {
+    .catalogo {
+    grid-template-columns:1fr
+}
+.filtros-form {
+    grid-template-columns:1fr
+}
+.barra-pesquisa {
+    grid-column:auto
+}
+.restaurante>img {
+    height:220px
+}
+
+}
+
+.painel-filtros { background: linear-gradient(135deg, #fff, #f4f8f0); border-color: #dce7d9; }
+.painel-filtros h2 { margin-bottom: 20px; }
+.restaurante { border-color: #e3e9e0; box-shadow: 0 12px 30px rgba(32,61,45,.07); }
+.restaurante > img { transition: transform .45s ease; }
+.restaurante:hover > img { transform: scale(1.035); }
+.nota strong { padding: 4px 9px; border-radius: 8px; background: #fff3dc; color: #9a6425; }
+.acoes-card button, .acoes-card a { box-shadow: none; }
+@media(max-width:1050px) { .barra-pesquisa { grid-column: span 2; } }
+@media(max-width:580px) { .barra-pesquisa { grid-column: auto; } }
