@@ -1,110 +1,119 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avaliar restaurante — Avaliaê</title>
-<link rel="stylesheet" href="styles/geral.css">
-<link rel="stylesheet" href="styles/feedback.css">
-<script src="scripts/feedback.js" defer>
-</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Avaliar restaurante — Avaliaê</title>
+    <link rel="stylesheet" href="styles/geral.css">
+    <link rel="stylesheet" href="styles/feedback.css">
+    <link rel="stylesheet" href="styles/toast.css">
+    <script src="scripts/toast.js" defer></script>
+    <script src="scripts/feedback.js" defer>
+    </script>
 </head>
+
 <body>
-<header class="cabecalho">
-<div class="container barra">
-<a class="logo" href="home.html">Avalia<span>ê</span>
-</a>
-<nav class="menu" aria-label="Menu principal">
-<a href="home.html">Início</a>
-<a href="destaques.html">Restaurantes</a>
-<a href="cadastro-restaurante.html">Adicionar restaurante</a>
-<a class="ativo" href="feedback.html">Avaliar</a>
-<a href="login.html">Entrar</a>
-</nav>
-</div>
-</header>
-<main class="conteudo">
-<div class="container">
-<div class="titulo-secao">
-<p class="eyebrow">Sua opinião faz a diferença</p>
-<h1>Avalie sua experiência</h1>
-<p>Conte como foi visitar o restaurante. Sua avaliação ajuda outras pessoas a escolher onde comer.</p>
-</div>
-<section class="layout-avaliacao">
-<form class="formulario formulario-avaliacao" aria-label="Formulário de avaliação">
-<label>Restaurante<select name="restaurante" id="avaliacao-restaurante">
-<option value="">Escolha o restaurante</option>
-<option value="sabor-da-casa">Sabor da Casa</option>
-<option value="cantina-da-nonna">Cantina da Nonna</option>
-<option value="verde-grill">Verde &amp; Grill</option>
-<option value="brasa-burger">Brasa Burger</option>
-<option value="bistro-central">Bistrô Central</option>
-</select>
-</label>
-<label>Seu nome<input type="text" name="cliente" id="avaliacao-cliente" placeholder="Como devemos identificar você?">
-</label>
-<div class="grade-notas">
-<label>Experiência geral<select name="feedback" id="avaliacao-feedback">
-<option value="">Escolha uma nota</option>
-<option value="5">5 — Excelente</option>
-<option value="4">4 — Muito bom</option>
-<option value="3">3 — Bom</option>
-<option value="2">2 — Regular</option>
-<option value="1">1 — Precisa melhorar</option>
-</select>
-</label>
-<label>Atendimento<select name="atendimento" id="avaliacao-atendimento">
-<option value="">Escolha uma nota</option>
-<option value="5">5 — Excelente</option>
-<option value="4">4 — Muito bom</option>
-<option value="3">3 — Bom</option>
-<option value="2">2 — Regular</option>
-<option value="1">1 — Precisa melhorar</option>
-</select>
-</label>
-<label>Custo-benefício<select name="custo" id="avaliacao-custo">
-<option value="">Escolha uma nota</option>
-<option value="5">5 — Excelente</option>
-<option value="4">4 — Muito bom</option>
-<option value="3">3 — Bom</option>
-<option value="2">2 — Regular</option>
-<option value="1">1 — Precisa melhorar</option>
-</select>
-</label>
-<label>Comida<select name="qualidade" id="avaliacao-qualidade">
-<option value="">Escolha uma nota</option>
-<option value="5">5 — Excelente</option>
-<option value="4">4 — Muito bom</option>
-<option value="3">3 — Bom</option>
-<option value="2">2 — Regular</option>
-<option value="1">1 — Precisa melhorar</option>
-</select>
-</label>
-</div>
-<label>Conte como foi<textarea name="comentario" id="avaliacao-comentario" placeholder="O que você pediu? Como foi o atendimento? O que recomendaria?">
+    <header class="cabecalho">
+        <div class="container barra">
+            <a class="logo" href="home.html">Avalia<span>ê</span>
+            </a>
+            <nav class="menu" aria-label="Menu principal">
+                <a href="home.html">Início</a>
+                <a href="destaques.html">Restaurantes</a>
+                <a href="cadastro-restaurante.html">Adicionar restaurante</a>
+                <a class="ativo" href="feedback.html">Avaliar</a>
+                <a href="login.html">Entrar</a>
+            </nav>
+        </div>
+    </header>
+    <main class="conteudo">
+        <div class="container">
+            <div class="titulo-secao">
+                <p class="eyebrow">Sua opinião faz a diferença</p>
+                <h1>Avalie sua experiência</h1>
+                <p>Conte como foi visitar o restaurante. Sua avaliação ajuda outras pessoas a escolher onde comer.</p>
+            </div>
+            <section class="layout-avaliacao">
+                <form class="formulario formulario-avaliacao" aria-label="Formulário de avaliação">
+                    <label>Restaurante<select name="restaurante" id="avaliacao-restaurante">
+                            <option value="">Escolha o restaurante</option>
+                            <option value="sabor-da-casa">Sabor da Casa</option>
+                            <option value="cantina-da-nonna">Cantina da Nonna</option>
+                            <option value="verde-grill">Verde &amp; Grill</option>
+                            <option value="brasa-burger">Brasa Burger</option>
+                            <option value="bistro-central">Bistrô Central</option>
+                        </select>
+                    </label>
+                    <label>Seu nome<input type="text" name="cliente" id="avaliacao-cliente"
+                            placeholder="Como devemos identificar você?">
+                    </label>
+                    <div class="grade-notas">
+                        <label>Experiência geral<select name="feedback" id="avaliacao-feedback">
+                                <option value="">Escolha uma nota</option>
+                                <option value="5">5 — Excelente</option>
+                                <option value="4">4 — Muito bom</option>
+                                <option value="3">3 — Bom</option>
+                                <option value="2">2 — Regular</option>
+                                <option value="1">1 — Precisa melhorar</option>
+                            </select>
+                        </label>
+                        <label>Atendimento<select name="atendimento" id="avaliacao-atendimento">
+                                <option value="">Escolha uma nota</option>
+                                <option value="5">5 — Excelente</option>
+                                <option value="4">4 — Muito bom</option>
+                                <option value="3">3 — Bom</option>
+                                <option value="2">2 — Regular</option>
+                                <option value="1">1 — Precisa melhorar</option>
+                            </select>
+                        </label>
+                        <label>Custo-benefício<select name="custo" id="avaliacao-custo">
+                                <option value="">Escolha uma nota</option>
+                                <option value="5">5 — Excelente</option>
+                                <option value="4">4 — Muito bom</option>
+                                <option value="3">3 — Bom</option>
+                                <option value="2">2 — Regular</option>
+                                <option value="1">1 — Precisa melhorar</option>
+                            </select>
+                        </label>
+                        <label>Comida<select name="qualidade" id="avaliacao-qualidade">
+                                <option value="">Escolha uma nota</option>
+                                <option value="5">5 — Excelente</option>
+                                <option value="4">4 — Muito bom</option>
+                                <option value="3">3 — Bom</option>
+                                <option value="2">2 — Regular</option>
+                                <option value="1">1 — Precisa melhorar</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Conte como foi<textarea name="comentario" id="avaliacao-comentario"
+                            placeholder="O que você pediu? Como foi o atendimento? O que recomendaria?">
 </textarea>
-</label>
-<div class="acoes-formulario">
-<button type="button" id="botao-salvar-avaliacao">Publicar avaliação</button>
-<button type="reset" id="botao-limpar">Limpar formulário</button>
-</div>
-</form>
-<aside class="resumo-avaliacao" id="area-comentarios">
-<p class="eyebrow">Comunidade</p>
-<h2>Avaliações recentes</h2>
-<p>Experiências compartilhadas por quem já visitou.</p>
-<div id="lista-comentarios">
-<p>Nenhuma avaliação por aqui ainda. Seja a primeira pessoa a compartilhar!</p>
-</div>
-</aside>
-</section>
-</div>
-</main>
-<footer class="rodape">
-<div class="container rodape-grade">
-<a href="home.html">Avaliaê</a>
-<p>Obrigado por ajudar a comunidade a escolher melhor.</p>
-</div>
-</footer>
+                    </label>
+                    <div class="acoes-formulario">
+                        <button type="button" id="botao-salvar-avaliacao">Publicar avaliação</button>
+                        <button type="reset" id="botao-limpar">Limpar formulário</button>
+                    </div>
+                </form>
+                <aside class="resumo-avaliacao" id="area-comentarios">
+                    <p class="eyebrow">Comunidade</p>
+                    <h2>Avaliações recentes</h2>
+                    <p>Experiências compartilhadas por quem já visitou.</p>
+                    <div id="lista-comentarios">
+                        <p>Nenhuma avaliação por aqui ainda. Seja a primeira pessoa a compartilhar!</p>
+                    </div>
+                </aside>
+            </section>
+        </div>
+    </main>
+    <footer class="rodape">
+        <div class="container rodape-grade">
+            <a href="home.html">Avaliaê</a>
+            <p>Obrigado por ajudar a comunidade a escolher melhor.</p>
+        </div>
+    </footer>
+    <div id="toast-container" aria-live="polite">
+    </div>
 </body>
+
 </html>

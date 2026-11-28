@@ -17,15 +17,14 @@ form.addEventListener('submit', (e) => {
         alert("Preencha corretamente os dados");
         return;
     }
-    const verification = validarCadastro(name, email, password, perfil);
 
+    const verification = validarCadastro(name, email, password, perfil);
     if (!verification) { return; }
 
-    const dados = {name, email, password, perfil}; 
+    const dados = { name, email, password, perfil };
 
-    enviarCadastro(dados); 
+    enviarCadastro(dados);
 });
-
 
 function validarCadastro(name, email, password, perfil) {
     let flag = true;
@@ -57,26 +56,28 @@ function validarCadastro(name, email, password, perfil) {
     return flag;
 }
 
+function enviarCadastro(dados) {
+    const values = JSON.stringify(dados);
+    console.log("Enviando dados:", values);
 
-function enviarCadastro(dados){ 
-  const values = JSON.stringify(dados);
-
-    fetch('http://minhaApi.com', {
+    fetch('http://localhost/avalia_restaurante-pw1/api/cadastro.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: values
-    }).then(res => { // res.ok = status entre 200 e 299 
-        if (!res.ok) {
-            throw new Error(`Erro: ${res.status}`);
-
-            // throw interrompe o fluxo. new Error cria obj com erro
-            // throw diferente de return, pois ele procura quem vai lançar o erro'
-        }
-        return res.json();
-    }).then(dados => {
-        console.log(dados); 
-        // se acontecer um throw esse then não sera usado, vai direto para o catch
-    }).catch(erro => {
-        console.log(`Erro no fetch: ${erro}`);
     })
+        .then(res => {
+            if(!res.ok){ 
+                throw new Error("erro" + res.status); 
+            }
+            return res.json();
+        })
+        .then(respostaDoPhp => {
+            console.log("Resposta do PHP:", respostaDoPhp);
+            if(respostaDoPhp ==="executado com sucesso"){
+            form.reset();
+            }
+        })
+        .catch(erro => {
+            console.log(`Erro no fetch: ${erro}`);
+        });
 }
