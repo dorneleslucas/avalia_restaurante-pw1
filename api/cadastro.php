@@ -11,7 +11,7 @@ try {
 } catch (PDOException $erro) {
     $erro = "erro na conexao com o banco";
     echo json_encode($erro);
-    return; 
+    return;
 }
 
 
@@ -58,6 +58,21 @@ if ($metodo === 'POST') {
     }
 
     $stmt = $pdo->prepare(
+        'SELECT id FROM usuarios WHERE email = :email'
+    );
+
+    $stmt->execute([
+        ':email' => $email
+    ]);
+
+    $usuario = $stmt->fetch();
+    if ($usuario) {
+        $erro = "E-mail já cadastrado"; 
+        echo json_encode($erro); 
+        return; 
+    }
+
+    $stmt = $pdo->prepare(
         'INSERT INTO usuarios (name, email, password, perfil)
         VALUES(:name, :email, :password, :perfil)'
     );
@@ -75,9 +90,11 @@ if ($metodo === 'POST') {
     if (!$result) {
         $erro = "erro no envio dos dados ao banco";
         echo json_encode($erro);
-        return; 
-    }   
+        return;
+    }
 
     $res = "Cadastro recebido!";
     echo json_encode($res); // devolve para o js 
+
+
 }
