@@ -43,15 +43,13 @@ if ($metodo === "POST") {
     }
 
 
-    if ($res) {
-        $newDados = [
-            'id' =>  $usuario['id'],
-            'name' => $usuario['name'],
-            'email' => $usuario['email'],
-            'perfil' => $usuario['perfil'],
-            'mensagem' => "Login realizado com sucesso"
-        ];
+    $newDados = [
+        'id' =>  $usuario['id'],
+        'name' => $usuario['name'],
+        'email' => $usuario['email'],
+        'perfil' => $usuario['perfil'],
+        'mensagem' => "Login realizado com sucesso"
+    ];
 
-        echo json_encode($newDados);
-    }
+    echo json_encode($newDados);
 }
