@@ -15,21 +15,63 @@
 .resumo-avaliacao {
     padding:24px;
     max-height:720px;
-    overflow:auto
+    overflow:auto;
+    border:1px solid #dce7d9;
+    border-top:4px solid var(--green);
+    border-radius:18px;
+    box-shadow:0 12px 30px rgba(32,61,45,.07)
 }
 .resumo-avaliacao h2 {
+    margin-bottom:8px;
     font-size:1.4rem
+}
+.resumo-avaliacao > p:not(.eyebrow) {
+    color:#647166;
+    line-height:1.5
 }
 #lista-comentarios {
     display:grid;
-    gap:12px;
-    margin-top:18px
+    gap:14px;
+    margin-top:22px
 }
 #lista-comentarios>p {
-    padding:22px;
+    margin:0;
+    padding:24px 18px;
+    border:1px dashed #cbd8ca;
     border-radius:14px;
     background:#f6f8f4;
+    color:#647166;
+    line-height:1.55;
     text-align:center
+}
+.comentario-item {
+    padding:16px;
+    border:1px solid #e3eae1;
+    border-left:4px solid var(--orange);
+    border-radius:14px;
+    background:#fff;
+    box-shadow:0 5px 16px rgba(32,61,45,.05)
+}
+.comentario-item strong {
+    display:block;
+    color:var(--green);
+    line-height:1.4
+}
+.comentario-item .notas {
+    display:inline-block;
+    margin:10px 0;
+    padding:5px 10px;
+    border-radius:99px;
+    background:#fff3dc;
+    color:#8b5b20;
+    font-size:.86rem;
+    font-weight:700
+}
+.comentario-item .texto {
+    margin:0;
+    color:#4c584f;
+    line-height:1.6;
+    overflow-wrap:anywhere
 }
 .acoes-formulario {
     display:flex;

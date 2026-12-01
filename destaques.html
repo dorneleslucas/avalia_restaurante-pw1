@@ -23,8 +23,9 @@
                 <a href="home.html">Início</a>
                 <a class="ativo" href="destaques.html">Restaurantes</a>
                 <a href="cadastro-restaurante.html" id="link-restaurante">Adicionar restaurante</a>
-                <a href="feedback.html">Avaliar</a>
-                <a href="login.html">Entrar</a>
+                <a href="feedback.html" id="btn-avaliar">Avaliar</a>
+                <a href="login.html" id="btn-login">Entrar</a>
+                <a id="btn-logout">Sair</a>
             </nav>
         </div>
     </header>
@@ -36,13 +37,13 @@
                     <h1>Restaurantes para conhecer</h1>
                     <p>Explore lugares, veja os pratos e escolha com a ajuda das avaliações da comunidade.</p>
                 </div>
-                <a class="botao" href="cadastro-restaurante.html">＋ Adicionar restaurante</a>
+                <a class="botao" href="cadastro-restaurante.html" id="addResturanteDestaque">＋ Adicionar restaurante</a>
             </div>
             <section class="painel-filtros" aria-labelledby="titulo-filtros">
                 <h2 id="titulo-filtros">Encontre do seu jeito</h2>
                 <div class="filtros-form">
                     <label class="barra-pesquisa">Pesquisar restaurante<input type="search"
-                            placeholder="Nome, prato ou bairro" aria-label="Pesquisar restaurantes">
+                            placeholder="Nome, prato ou bairro" aria-label="Pesquisar restaurantes" id="inputPesquisa">
                         <span class="sr-only">A pesquisa ainda não está conectada</span>
                     </label>
                     <label>Faixa de preço<select name="valor" id="filtro-valor">
@@ -62,7 +63,7 @@
                             <option value="vegetariana">Vegetariana</option>
                         </select>
                     </label>
-                    <fieldset>
+                    <fieldset id="filtro-funcionamento">
                         <legend>Funcionamento</legend>
                         <label class="opcao-linha">
                             <input type="radio" name="status" value="" checked> Todos</label>
@@ -71,7 +72,7 @@
                         <label class="opcao-linha">
                             <input type="radio" name="status" value="fechado"> Fechado</label>
                     </fieldset>
-                    <label>Ordenar por<select aria-label="Ordenação dos restaurantes">
+                    <label>Ordenar por<select aria-label="Ordenação dos restaurantes" id="filtro-ordenacao">
                             <option>Melhor avaliados</option>
                             <option>Mais bem avaliados primeiro</option>
                             <option>Menor preço</option>

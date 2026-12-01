@@ -23,8 +23,10 @@
                 <a href="home.html">Início</a>
                 <a href="destaques.html">Restaurantes</a>
                 <a href="cadastro-restaurante.html" id="link-restaurante">Adicionar restaurante</a>
-                <a href="feedback.html">Avaliar</a>
-                <a href="login.html">Entrar</a>
+                <a href="feedback.html" id="btn-avaliar">Avaliar</a>
+                <a href="login.html" id="btn-login">Entrar</a>
+                <a id="btn-logout">Sair</a>
+
             </nav>
         </div>
     </header>
@@ -40,9 +42,9 @@
                 <form class="formulario" aria-label="Cadastro de restaurante" enctype="multipart/form-data">
                     <h2>Informações do lugar</h2>
                     <div class="grade-cadastro">
-                        <label>Nome do restaurante<input type="text" name="nome" placeholder="Ex.: Cantina da Praça">
+                        <label>Nome do restaurante<input type="text" name="nome" required placeholder="Ex.: Cantina da Praça">
                         </label>
-                        <label>Tipo de cozinha<select name="tipo">
+                        <label>Tipo de cozinha<select name="tipo" required>
                                 <option value="">Escolha um tipo</option>
                                 <option value="brasileira">Brasileira</option>
                                 <option value="pizzaria">Pizzaria</option>
@@ -52,7 +54,7 @@
                                 <option value="outra">Outra</option>
                             </select>
                         </label>
-                        <label>Preço médio por pessoa (R$)<input type="number" name="valor" min="0" step="0.01"
+                        <label>Preço médio por pessoa (R$)<input type="number" name="valor" min="0" step="0.01" required
                                 placeholder="Ex.: 45,00">
                         </label>
                         <label>Telefone ou WhatsApp<input type="tel" name="telefone" autocomplete="tel"
@@ -99,9 +101,8 @@
                         <label>Fotos dos pratos<input type="file" name="fotosPratos" accept="image/*" multiple>
                         </label>
                     </section>
-                    <p class="aviso-preparo">O formulário visual está pronto. O envio e armazenamento das informações e
-                        imagens dependem da integração futura com JavaScript e banco de dados.</p>
-                    <button type="button" disabled>Enviar cadastro</button>
+                    <p class="aviso-preparo">As informações de texto serão salvas. O envio das imagens será adicionado depois.</p>
+                    <button type="submit">Enviar cadastro</button>
                 </form>
                 <aside class="painel nota-lateral">
                     <p class="eyebrow">Prepare sua página</p>

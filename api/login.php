@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 try {
     $pdo = new PDO( // new PDO → cria uma conexão com o banco
@@ -41,6 +42,10 @@ if ($metodo === "POST") {
         echo json_encode("E-mail ou senha incorretos");
         return;
     }
+
+    session_regenerate_id(true);
+    $_SESSION['usuario_id'] = $usuario['id'];
+    $_SESSION['perfil'] = $usuario['perfil'];
 
 
     $newDados = [
