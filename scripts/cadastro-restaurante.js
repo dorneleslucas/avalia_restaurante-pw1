@@ -22,23 +22,9 @@ if (!usuario || usuario.perfil !== 'restaurante') {
             return;
         }
 
-        const dados = {
-            nome: form.elements.nome.value.trim(),
-            tipo: form.elements.tipo.value,
-            valor: form.elements.valor.value,
-            telefone: form.elements.telefone.value.trim(),
-            descricao: form.elements.descricao.value.trim(),
-            endereco: form.elements.endereco.value.trim(),
-            horario: form.elements.horario.value.trim(),
-            localizacao: form.elements.localizacao.value.trim(),
-            site: form.elements.site.value.trim(),
-            pratos: form.elements.pratos.value.trim()
-        };
-
         fetch('api/restaurantes.php', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(dados)
+            body: new FormData(form)
         })
             .then(resposta => resposta.json().then(retorno => {
                 if (!resposta.ok) throw new Error(retorno.erro || 'Erro ao cadastrar restaurante.');

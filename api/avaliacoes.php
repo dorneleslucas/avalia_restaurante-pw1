@@ -18,9 +18,9 @@ $metodo = $_SERVER['REQUEST_METHOD'];
 
 if ($metodo === 'GET') {
     try {
-        if (isset($_GET['contagens'])) {
+        if (isset($_GET['contagens']) || isset($_GET['estatisticas'])) {
             $stmt = $pdo->query(
-                'SELECT restaurante, COUNT(*) AS total
+                'SELECT restaurante, COUNT(*) AS total, ROUND(AVG(nota_geral), 1) AS media
                  FROM avaliacoes
                  GROUP BY restaurante'
             );
@@ -49,7 +49,7 @@ if ($metodo !== 'POST') {
 }
 
 $dados = json_decode(file_get_contents('php://input'), true);
-$restaurantes = [
+$restaurantesFixos = [
     'sabor-da-casa',
     'cantina-da-nonna',
     'verde-grill',
@@ -71,7 +71,14 @@ $notaAtendimento = filter_var($dados['nota_atendimento'] ?? null, FILTER_VALIDAT
 $notaCusto = filter_var($dados['nota_custo'] ?? null, FILTER_VALIDATE_INT);
 $notaComida = filter_var($dados['nota_comida'] ?? null, FILTER_VALIDATE_INT);
 
-if (!in_array($restaurante, $restaurantes, true) || $cliente === '' || $comentario === '' ||
+$restauranteValido = in_array($restaurante, $restaurantesFixos, true);
+if (!$restauranteValido && preg_match('/^restaurante-(\d+)$/', $restaurante, $partes)) {
+    $verificarRestaurante = $pdo->prepare('SELECT id FROM restaurantes WHERE id = :id');
+    $verificarRestaurante->execute([':id' => $partes[1]]);
+    $restauranteValido = (bool) $verificarRestaurante->fetch();
+}
+
+if (!$restauranteValido || $cliente === '' || $comentario === '' ||
     strlen($cliente) > 100 ||
     $notaGeral === false || $notaGeral < 1 || $notaGeral > 5 ||
     $notaAtendimento === false || $notaAtendimento < 1 || $notaAtendimento > 5 ||

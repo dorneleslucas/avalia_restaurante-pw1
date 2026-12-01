@@ -48,6 +48,31 @@ function mostrarAvaliacoes(avaliacoes) {
     });
 }
 
+function carregarRestaurantes() {
+    return fetch('api/restaurantes.php')
+        .then(resposta => {
+            if (!resposta.ok) throw new Error('Erro ao carregar restaurantes.');
+            return resposta.json();
+        })
+        .then(restaurantes => {
+            restaurantes.forEach(restaurante => {
+                const valor = `restaurante-${restaurante.id}`;
+                nomesRestaurantes[valor] = restaurante.nome;
+
+                if (!restauranteSelect.querySelector(`option[value="${valor}"]`)) {
+                    const opcao = document.createElement('option');
+                    opcao.value = valor;
+                    opcao.textContent = restaurante.nome;
+                    restauranteSelect.appendChild(opcao);
+                }
+            });
+
+            if (restauranteSelecionado) {
+                restauranteSelect.value = restauranteSelecionado;
+            }
+        });
+}
+
 function carregarAvaliacoes() {
     fetch('api/avaliacoes.php')
         .then(resposta => {
@@ -98,4 +123,9 @@ btnSalvar.addEventListener('click', () => {
         });
 });
 
-carregarAvaliacoes();
+carregarRestaurantes()
+    .then(carregarAvaliacoes)
+    .catch(erro => {
+        console.log(erro);
+        carregarAvaliacoes();
+    });

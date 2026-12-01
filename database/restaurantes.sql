@@ -12,5 +12,6 @@ CREATE TABLE restaurantes (
     horario VARCHAR(100),
     localizacao VARCHAR(255),
     site VARCHAR(255),
-    pratos TEXT
+    pratos TEXT,
+    imagem_capa VARCHAR(255)
 );
